@@ -1,9 +1,13 @@
-let minutes = 25
+let defaultMinutes = 25
+let minutes = defaultMinutes
 let seconds = 0
 
 let timerDisplay = document.getElementById("timer")
 let startBtn = document.getElementById("start")
 let pauseBtn = document.getElementById("pause")
+let resetBtn = document.getElementById("reset")
+let setTimerBtn = document.getElementById("set-timer")
+let minutesInput = document.getElementById("minutes-input")
 
 let intervalId = null
 
@@ -30,7 +34,6 @@ function startTimer() {
         } else {
             seconds--
         }
-
         updateDisplay()
     }, 1000)
 }
@@ -40,7 +43,31 @@ function pauseTimer() {
     intervalId = null
 }
 
+function resetTimer() {
+    pauseTimer()
+    minutes = defaultMinutes
+    seconds = 0
+    updateDisplay()
+}
+
+function setCustomTimer() {
+    let value = Number(minutesInput.value)
+
+    if (value < 1 || value > 60) {
+        alert("Please enter a number between 1 and 60")
+        return
+    }
+
+    defaultMinutes = value
+    minutes = defaultMinutes
+    seconds = 0
+    pauseTimer()
+    updateDisplay()
+}
+
 startBtn.addEventListener("click", startTimer)
 pauseBtn.addEventListener("click", pauseTimer)
+resetBtn.addEventListener("click", resetTimer)
+setTimerBtn.addEventListener("click", setCustomTimer)
 
 updateDisplay()

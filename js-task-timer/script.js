@@ -1,6 +1,7 @@
 let defaultMinutes = 25
 let minutes = defaultMinutes
 let seconds = 0
+let sessions = 0
 
 let timerDisplay = document.getElementById("timer")
 let startBtn = document.getElementById("start")
@@ -8,6 +9,7 @@ let pauseBtn = document.getElementById("pause")
 let resetBtn = document.getElementById("reset")
 let setTimerBtn = document.getElementById("set-timer")
 let minutesInput = document.getElementById("minutes-input")
+let sessionsDisplay = document.getElementById("sessions-count")
 
 let intervalId = null
 
@@ -27,6 +29,7 @@ function startTimer() {
             if (minutes === 0) {
                 clearInterval(intervalId)
                 intervalId = null
+                handleSessionComplete()
                 return
             }
             minutes--
@@ -59,10 +62,14 @@ function setCustomTimer() {
     }
 
     defaultMinutes = value
-    minutes = defaultMinutes
-    seconds = 0
-    pauseTimer()
-    updateDisplay()
+    resetTimer()
+}
+
+function handleSessionComplete() {
+    sessions++
+    sessionsDisplay.textContent = sessions
+    alert("Session Complete!")
+    resetTimer()
 }
 
 startBtn.addEventListener("click", startTimer)

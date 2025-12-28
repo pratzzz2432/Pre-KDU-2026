@@ -12,7 +12,6 @@ let minutesInput = document.getElementById("minutes-input")
 let sessionsDisplay = document.getElementById("sessions-count")
 
 let intervalId = null
-let isPaused = false
 
 function updateDisplay() {
     let min = minutes < 10 ? "0" + minutes : minutes
@@ -20,24 +19,16 @@ function updateDisplay() {
     timerDisplay.textContent = min + ":" + sec
 }
 
-function startOrStopTimer() {
+function startTimer() {
     if (intervalId !== null) {
-        clearInterval(intervalId)
-        intervalId = null
-        startBtn.textContent = "Start"
         return
     }
-
-    startBtn.textContent = "Stop"
-    pauseBtn.textContent = "Pause"
-    isPaused = false
 
     intervalId = setInterval(() => {
         if (seconds === 0) {
             if (minutes === 0) {
                 clearInterval(intervalId)
                 intervalId = null
-                startBtn.textContent = "Start"
                 handleSessionComplete()
                 return
             }
@@ -50,31 +41,15 @@ function startOrStopTimer() {
     }, 1000)
 }
 
-function pauseOrResumeTimer() {
-    if (intervalId === null) {
-        return
-    }
-
-    if (!isPaused) {
-        clearInterval(intervalId)
-        intervalId = null
-        pauseBtn.textContent = "Resume"
-        isPaused = true
-    } else {
-        pauseBtn.textContent = "Pause"
-        isPaused = false
-        startOrStopTimer()
-    }
+function pauseTimer() {
+    clearInterval(intervalId)
+    intervalId = null
 }
 
 function resetTimer() {
-    clearInterval(intervalId)
-    intervalId = null
+    pauseTimer()
     minutes = defaultMinutes
     seconds = 0
-    startBtn.textContent = "Start"
-    pauseBtn.textContent = "Pause"
-    isPaused = false
     updateDisplay()
 }
 
@@ -97,8 +72,8 @@ function handleSessionComplete() {
     resetTimer()
 }
 
-startBtn.addEventListener("click", startOrStopTimer)
-pauseBtn.addEventListener("click", pauseOrResumeTimer)
+startBtn.addEventListener("click", startTimer)
+pauseBtn.addEventListener("click", pauseTimer)
 resetBtn.addEventListener("click", resetTimer)
 setTimerBtn.addEventListener("click", setCustomTimer)
 

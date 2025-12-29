@@ -2,6 +2,7 @@ import { useState } from "react";
 
 function MovieForm({ addMovie }) {
   const [name, setName] = useState("");
+  const [rating, setRating] = useState("1");
 
   const handleAdd = () => {
     if (!name.trim()) {
@@ -11,24 +12,33 @@ function MovieForm({ addMovie }) {
 
     addMovie({
       id: Date.now(),
-      name: name,
+      name,
+      watched: false,
+      rating: Number(rating),
     });
 
     setName("");
+    setRating("1");
   };
 
   return (
-    <div style={{ marginBottom: "20px" }}>
+    <div className="form">
       <input
         type="text"
         placeholder="Enter movie name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        style={{ padding: "8px", width: "70%" }}
       />
-      <button onClick={handleAdd} style={{ padding: "8px 12px", marginLeft: "8px" }}>
-        Add
-      </button>
+
+      <select value={rating} onChange={(e) => setRating(e.target.value)}>
+        <option value="1">⭐ 1</option>
+        <option value="2">⭐ 2</option>
+        <option value="3">⭐ 3</option>
+        <option value="4">⭐ 4</option>
+        <option value="5">⭐ 5</option>
+      </select>
+
+      <button onClick={handleAdd}>Add to Watchlist</button>
     </div>
   );
 }

@@ -5,7 +5,7 @@ function SearchBar({ search, setSearch }) {
       placeholder="Search movies..."
       value={search}
       onChange={(e) => setSearch(e.target.value)}
-      style={{ padding: "8px", width: "100%", marginBottom: "15px" }}
+      className="search"
     />
   );
 }

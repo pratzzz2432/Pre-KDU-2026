@@ -89,3 +89,33 @@ ul {
   color: #777;
   text-align: center;
 }
+.form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+select {
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clear-btn {
+  background: #eee;
+  color: #222;
+}
+
+.actions button {
+  margin-left: 6px;
+}
+
+.rating {
+  color: #777;
+  font-size: 13px;
+}

@@ -16,6 +16,18 @@ function App() {
     setMovies(movies.filter((m) => m.id !== id));
   };
 
+  const toggleWatched = (id) => {
+    setMovies(
+      movies.map((m) =>
+        m.id === id ? { ...m, watched: !m.watched } : m
+      )
+    );
+  };
+
+  const clearAll = () => {
+    setMovies([]);
+  };
+
   const filteredMovies = movies.filter((m) =>
     m.name.toLowerCase().includes(search.toLowerCase())
   );
@@ -28,9 +40,20 @@ function App() {
       <SearchBar search={search} setSearch={setSearch} />
       <MovieForm addMovie={addMovie} />
 
-      <p className="count">Movies in Watchlist: {movies.length}</p>
+      <div className="top-row">
+        <p className="count">Movies in Watchlist: {movies.length}</p>
+        {movies.length > 0 && (
+          <button className="clear-btn" onClick={clearAll}>
+            Clear All
+          </button>
+        )}
+      </div>
 
-      <MovieList movies={filteredMovies} deleteMovie={deleteMovie} />
+      <MovieList
+        movies={filteredMovies}
+        deleteMovie={deleteMovie}
+        toggleWatched={toggleWatched}
+      />
 
       {movies.length === 0 && (
         <p className="message">

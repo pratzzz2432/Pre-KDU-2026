@@ -1,13 +1,6 @@
 function MovieItem({ movie, deleteMovie }) {
   return (
-    <li
-      style={{
-        listStyle: "none",
-        display: "flex",
-        justifyContent: "space-between",
-        marginBottom: "8px",
-      }}
-    >
+    <li className="movie-item">
       <span>{movie.name}</span>
       <button onClick={() => deleteMovie(movie.id)}>❌</button>
     </li>

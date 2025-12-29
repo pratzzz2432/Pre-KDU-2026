@@ -2,6 +2,7 @@ import { useState } from "react";
 import MovieForm from "./components/MovieForm";
 import MovieList from "./components/MovieList";
 import SearchBar from "./components/SearchBar";
+import "./index.css";
 
 function App() {
   const [movies, setMovies] = useState([]);
@@ -20,22 +21,27 @@ function App() {
   );
 
   return (
-    <div style={{ maxWidth: "500px", margin: "40px auto", fontFamily: "system-ui" }}>
+    <div className="app">
       <h1>🎬 Movie Watchlist</h1>
+      <p className="subtitle">Track movies you want to watch</p>
 
       <SearchBar search={search} setSearch={setSearch} />
       <MovieForm addMovie={addMovie} />
 
-      <p>Movies in Watchlist: {movies.length}</p>
+      <p className="count">Movies in Watchlist: {movies.length}</p>
 
       <MovieList movies={filteredMovies} deleteMovie={deleteMovie} />
 
       {movies.length === 0 && (
-        <p>Your watchlist is empty. Add your first movie!</p>
+        <p className="message">
+          Your watchlist is empty. Add your first movie!
+        </p>
       )}
 
       {movies.length > 0 && filteredMovies.length === 0 && (
-        <p>No movies found. Try a different search!</p>
+        <p className="message">
+          No movies found. Try a different search!
+        </p>
       )}
     </div>
   );

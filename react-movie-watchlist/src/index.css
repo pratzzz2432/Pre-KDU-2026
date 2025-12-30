@@ -1,0 +1,220 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0f1014;
+  color: #ffffff;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+/* App container */
+.app {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+/* Header */
+h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  margin-bottom: 28px;
+  color: #b3b3b3;
+  font-size: 14px;
+}
+
+/* Search */
+.search {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: none;
+  background: #1c1c24;
+  color: white;
+}
+
+.search::placeholder {
+  color: #888;
+}
+
+/* Form */
+.form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.form input,
+.form select {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #1c1c24;
+  color: white;
+}
+
+.form button {
+  background: #e50914;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.form button:hover {
+  opacity: 0.9;
+}
+
+/* Top row */
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.count {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.clear-btn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Movie grid */
+ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+/* Movie card */
+.movie-item {
+  background: #1c1c24;
+  padding: 16px;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.movie-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Movie title */
+.movie-item strong {
+  font-size: 16px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.movie-item strong.watched {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Rating */
+.rating {
+  font-size: 13px;
+  color: #f5c518;
+}
+
+/* Actions */
+.actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.actions button {
+  background: transparent;
+  border: 1px solid #444;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.actions button:hover {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+/* Messages */
+.message {
+  margin-top: 30px;
+  text-align: center;
+  color: #aaa;
+}
+.hero {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 28, 36, 0.9),
+    rgba(18, 18, 24, 0.9)
+  );
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Search bar - hero style */
+.search {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  border-radius: 12px;
+  background: #111;
+  border: 1px solid #2a2a2a;
+}
+
+/* Form alignment */
+.form {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr auto;
+  gap: 12px;
+}
+
+
+.form input {
+  background: #111;
+  border: 1px solid #2a2a2a;
+}
+
+
+.form select {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  cursor: pointer;
+}
+
+.form button {
+  background: linear-gradient(135deg, #e50914, #b20710);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4);
+}
+
+.form button:hover {
+  transform: translateY(-1px);
+}

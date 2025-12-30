@@ -25,7 +25,8 @@ function MovieForm({ addMovie }) {
     <div className="form">
       <input
         type="text"
-        placeholder="Enter movie name"
+        placeholder="Add a movie you want to watch..."
+
         value={name}
         onChange={(e) => setName(e.target.value)}
       />

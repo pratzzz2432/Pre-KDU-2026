@@ -37,8 +37,10 @@ function App() {
       <h1>🎬 Movie Watchlist</h1>
       <p className="subtitle">Track movies you want to watch</p>
 
-      <SearchBar search={search} setSearch={setSearch} />
-      <MovieForm addMovie={addMovie} />
+      <div className="hero">
+  <SearchBar search={search} setSearch={setSearch} />
+  <MovieForm addMovie={addMovie} />
+</div>
 
       <div className="top-row">
         <p className="count">Movies in Watchlist: {movies.length}</p>

@@ -25,4 +25,9 @@ public class BookRepository {
         return new ArrayList<>(storage.values());
     }
 
+    public List<Book> findByAuth(String author){
+        return storage.values().stream()
+                .filter(book ->book.getAuthor()!=null && book.getAuthor().equalsIgnoreCase(author) )
+                .toList();
+    }
 }

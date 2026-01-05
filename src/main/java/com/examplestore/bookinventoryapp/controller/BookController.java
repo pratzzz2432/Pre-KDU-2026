@@ -23,6 +23,7 @@ public class BookController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(service.addBook(book));
     }
+
     @GetMapping
     public ResponseEntity<List<Book>> getAllBooks() {
         return ResponseEntity.ok(service.getAllBooks());
@@ -32,4 +33,12 @@ public class BookController {
     public ResponseEntity<Book> getBook(@PathVariable Long id) {
         return ResponseEntity.ok(service.getBook(id));
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<Book>> searchByAuth(@RequestParam String author)
+    {
+        List<Book> books= service.searchByAuth(author);
+        return ResponseEntity.ok(books);
+    }
 }
+

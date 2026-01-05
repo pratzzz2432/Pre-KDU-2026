@@ -21,7 +21,9 @@ public class BookService {
     public List<Book> getAllBooks() {
         return repository.findAll();
     }
-
+    public List<Book> searchByAuth(String author){
+        return repository.findByAuth(author);
+    }
     public Book getBook(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Book not found"));
